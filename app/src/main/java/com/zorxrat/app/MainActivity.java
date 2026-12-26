@@ -14,7 +14,7 @@ import android.text.InputType;
 import java.util.Locale;
 
 public class MainActivity extends Activity {
-    private final int BG=Color.rgb(4,13,39), PANEL=Color.rgb(7,25,67), BLUE=Color.rgb(25,119,255), CYAN=Color.rgb(83,190,255), WHITE=Color.rgb(226,240,255), MUTED=Color.rgb(133,169,214);
+    private final int BG=Color.rgb(4,13,39), PANEL=Color.rgb(7,25,67), BLUE=Color.rgb(255,112,24), CYAN=Color.rgb(255,181,91), WHITE=Color.rgb(226,240,255), MUTED=Color.rgb(133,169,214);
     private LinearLayout root, content;
     private String username="";
     private int dp(float v){ return (int)(v*getResources().getDisplayMetrics().density+.5f); }
@@ -51,7 +51,7 @@ public class MainActivity extends Activity {
         login.setOnClickListener(v->{String u=user.getText().toString().trim(), p=pass.getText().toString(); if(u.isEmpty()||p.isEmpty()){Toast.makeText(this,"Isi username dan password terlebih dahulu",Toast.LENGTH_SHORT).show();return;} username=u; showDashboard();});
     }
     private EditText field(String hint,int type){
-        EditText e=new EditText(this); e.setSingleLine(true); e.setTextColor(WHITE); e.setHintTextColor(MUTED); e.setHint(hint); e.setTextSize(14); e.setInputType(type); e.setPadding(dp(15),0,dp(15),0); e.setBackground(shape(Color.rgb(4,17,48),CYAN,13)); return e;
+        EditText e=new EditText(this); e.setSingleLine(true); e.setTextColor(WHITE); e.setHintTextColor(MUTED); e.setHint(hint); e.setTextSize(14); e.setInputType(type); e.setPadding(dp(15),0,dp(15),0); e.setBackground(shape(Color.rgb(39,18,9),CYAN,13)); return e;
     }
     private LinearLayout.LayoutParams fieldParams(){return new LinearLayout.LayoutParams(-1,dp(52));}
     private TextView button(String s){ TextView t=text(s,14,WHITE,true); t.setGravity(Gravity.CENTER); t.setBackground(shape(BLUE,CYAN,14)); t.setElevation(dp(5)); return t; }
@@ -59,8 +59,8 @@ public class MainActivity extends Activity {
         base();
         LinearLayout top=row(); TextView menu=text("☰",26,CYAN,true); top.addView(menu); TextView hello=text("   Hai, "+username,19,WHITE,true); top.addView(hello,new LinearLayout.LayoutParams(0,-2,1)); TextView help=text("◉   ◎",20,CYAN,true); top.addView(help); content.addView(top);
         TextView status=text("ZORXRAT  /  PERSONAL INTERFACE",10,MUTED,true); LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-1,-2); sp.topMargin=dp(8); sp.bottomMargin=dp(16); content.addView(status,sp);
-        LinearLayout banner=column(); banner.setGravity(Gravity.CENTER); banner.setPadding(dp(18),dp(22),dp(18),dp(22)); banner.setBackground(shape(Color.rgb(10,55,128),CYAN,20));
-        TextView b1=text("ZORXRAT",25,WHITE,true); b1.setLetterSpacing(.12f); banner.addView(b1); TextView b2=text("ADVANCED VISUAL CONTROL PANEL",10,Color.rgb(190,225,255),true); banner.addView(b2); content.addView(banner);
+        LinearLayout banner=column(); banner.setGravity(Gravity.CENTER); banner.setPadding(dp(18),dp(22),dp(18),dp(22)); banner.setBackground(shape(Color.rgb(116,47,10),CYAN,20));
+        TextView b1=text("ZORXRAT",25,WHITE,true); b1.setLetterSpacing(.12f); banner.addView(b1); TextView b2=text("ADVANCED VISUAL CONTROL PANEL",10,Color.rgb(255,220,184),true); banner.addView(b2); content.addView(banner);
         section("QUICK ACCESS");
         LinearLayout info=row(); info.addView(metric("SYSTEM","READY"),new LinearLayout.LayoutParams(0,dp(76),1)); info.addView(metric("MODE","LOCAL DEMO"),new LinearLayout.LayoutParams(0,dp(76),1)); content.addView(info);
         section("SELECT MODULE");
@@ -75,6 +75,6 @@ public class MainActivity extends Activity {
         help.setOnClickListener(v->new AlertDialog.Builder(this).setTitle("ZORXRAT").setMessage("Antarmuka demo lokal. Semua modul hanya simulasi visual.").setPositiveButton("OK",null).show());
     }
     private View metric(String a,String b){ LinearLayout l=column();l.setGravity(Gravity.CENTER);l.setBackground(shape(PANEL,BLUE,14));TextView x=text(a,9,MUTED,true);TextView y=text(b,14,CYAN,true);l.addView(x);l.addView(y);return l;}
-    private View module(String s,boolean selected){ LinearLayout l=column();l.setPadding(dp(13),dp(13),dp(10),dp(10));l.setBackground(shape(selected?Color.rgb(12,77,174):PANEL,selected?CYAN:BLUE,16));TextView icon=text(selected?"◈":"◇",22,CYAN,true);l.addView(icon);TextView title=text(s,11,WHITE,true);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.topMargin=dp(13);l.addView(title,p);TextView tag=text("READY  /  LOCAL",8,MUTED,true);l.addView(tag);l.setOnClickListener(v->{Toast.makeText(this,s+" dipilih",Toast.LENGTH_SHORT).show();});return l;}
+    private View module(String s,boolean selected){ LinearLayout l=column();l.setPadding(dp(13),dp(13),dp(10),dp(10));l.setBackground(shape(selected?Color.rgb(155,67,12):PANEL,selected?CYAN:BLUE,16));TextView icon=text(selected?"◈":"◇",22,CYAN,true);l.addView(icon);TextView title=text(s,11,WHITE,true);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.topMargin=dp(13);l.addView(title,p);TextView tag=text("READY  /  LOCAL",8,MUTED,true);l.addView(tag);l.setOnClickListener(v->{Toast.makeText(this,s+" dipilih",Toast.LENGTH_SHORT).show();});return l;}
     private void section(String s){TextView t=text(s,11,CYAN,true);t.setLetterSpacing(.12f);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.topMargin=dp(22);p.bottomMargin=dp(10);content.addView(t,p);}
 }
