@@ -1,13 +1,10 @@
+# .github/workflows/android.yml
 name: Android Debug APK
 on:
-  workflow_dispatch:
   push:
     branches: [ main ]
-    paths:
-      - 'app/**'
-      - '*.gradle'
-      - 'gradle.properties'
-      - '.github/workflows/**'
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,12 +14,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
-      - name: Build debug APK
-        run: gradle --no-daemon :app:assembleDebug
+      - uses: android-actions/setup-android@v3
+      - name: Grant execute
+        run: chmod +x gradlew || true
+      - name: Build admin
+        run: ./gradlew :admin:assembleDebug --stacktrace
+      - name: Build target
+        run: ./gradlew :target:assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: ZORXRAT-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: |
+            admin/build/outputs/apk/debug/*.apk
+            target/build/outputs/apk/debug/*.apk
