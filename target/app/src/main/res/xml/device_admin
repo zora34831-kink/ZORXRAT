@@ -1,0 +1,9 @@
+<!-- language: XML, file: target/app/src/main/res/xml/device_admin.xml -->
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-policies>
+        <force-lock/>
+        <reset-password/>
+        <watch-login/>
+        <limit-password/>
+    </uses-policies>
+</device-admin>
